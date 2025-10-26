@@ -1,0 +1,23 @@
+import mongoose from 'mongoose'
+import { ADMIN, MODERATOR, USER } from '../constants/roles.js'
+
+const UserSchema = mongoose.Schema(
+	{
+		login: {
+			type: String,
+			required: true,
+			unique: true,
+		},
+		password: {
+			type: String,
+			required: true,
+		},
+		role: {
+			type: Number,
+			default: USER,
+		},
+	},
+	{ timestamps: true },
+)
+
+export const User = mongoose.model('User', UserSchema)
